@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>政变 · COUP — 与 AI 对局</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23140f0c'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23c8a24c' stroke-width='2'/%3E%3Ctext x='32' y='43' font-size='28' text-anchor='middle' fill='%23f3dc9b' font-family='serif'%3E政%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Serif+SC:wght@400;600;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-cn">政变</span>
+    <span class="brand-en">COUP</span>
+    <span class="brand-tag">宫廷吹牛 · 玩家对 AI</span>
+  </div>
+  <div class="controls">
+    <label class="field">难度
+      <select id="difficulty">
+        <option value="easy">温和</option>
+        <option value="normal" selected>老练</option>
+        <option value="hard">阴狠</option>
+      </select>
+    </label>
+    <label class="field">对手
+      <select id="opponents">
+        <option value="2">2 位</option>
+        <option value="3" selected>3 位</option>
+        <option value="4">4 位</option>
+        <option value="5">5 位</option>
+      </select>
+    </label>
+    <label class="field">节奏
+      <select id="speed">
+        <option value="0.6">慢</option>
+        <option value="1" selected>正常</option>
+        <option value="2.2">快</option>
+        <option value="6">立刻</option>
+      </select>
+    </label>
+    <button id="new-game" class="btn btn-gold">开始新对局</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="table">
+    <div id="opponent-row" class="opponents"></div>
+
+    <div class="center">
+      <div class="deck" id="deck">
+        <span class="deck-count" id="deck-count">15</span>
+        <small>牌库</small>
+      </div>
+      <div class="center-mid">
+        <div id="turn-banner" class="turn-banner">等待开局</div>
+        <div id="bystander" class="bystander hidden"></div>
+      </div>
+    </div>
+
+    <div class="self">
+      <div class="self-side">
+        <div class="self-head">
+          <span class="self-name">你</span>
+          <span class="self-coins" id="self-coins">2 ◈</span>
+        </div>
+        <span class="self-round" id="self-round"></span>
+        <span class="self-hint" id="self-hint"></span>
+      </div>
+      <div class="hand" id="me-cards"></div>
+    </div>
+
+    <div id="decision" class="decision hidden"></div>
+  </section>
+
+  <aside class="side">
+    <section class="panel">
+      <h2>密谈记录</h2>
+      <div id="log" class="log"></div>
+    </section>
+    <section class="panel">
+      <h2>身份速查</h2>
+      <div id="roles" class="roles"></div>
+    </section>
+  </aside>
+</main>
+
+<div id="toast" class="toast"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
